@@ -38,123 +38,156 @@ HAVING condition;
 
 **Question 1**
 --
--- Paste Question 1 here
+What is the average dosage prescribed for each medication?
 
 ```sql
--- Paste your SQL code below for Question 1
+select medication, avg(cast(Dosage as float)) as AvgDosage
+FROM Prescriptions
+group by Medication;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1325" height="551" alt="image" src="https://github.com/user-attachments/assets/7ab1c6c8-d04c-46a8-8f2f-a232410c9d32" />
 
 **Question 2**
 ---
--- Paste Question 2 here
+What is the total number of medications prescribed for each patient?
 
 ```sql
--- Paste your SQL code below for Question 2
+Select PatientID, Count(Medication) as TotalMedications
+From Prescriptions
+group by PatientID;
 ```
 
 **Output:**
 
-![Output2](output.png)
+<img width="1317" height="548" alt="image" src="https://github.com/user-attachments/assets/a69efa39-0b61-425d-b8cb-06ff80e6980b" />
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+What is the most common diagnosis among patients?
 
 ```sql
--- Paste your SQL code below for Question 3
+select Diagnosis, Count(*) as DiagnosisCount
+From MedicalRecords
+group by Diagnosis
+order by DiagnosisCount Desc
+Limit 1;
 ```
 
 **Output:**
 
-![Output3](output.png)
+<img width="1317" height="256" alt="image" src="https://github.com/user-attachments/assets/de12523c-7ca5-49eb-aa38-6ea0c8f313db" />
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+Write a SQL query to find the maximum purchase amount.
 
 ```sql
--- Paste your SQL code below for Question 4
+select Max(purch_amt) as MAXIMUM
+From orders;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1317" height="257" alt="image" src="https://github.com/user-attachments/assets/58099186-7542-445b-a569-c780e07cb7e4" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+Write a SQL query to find the shortest email address in the customer table?
 
 ```sql
--- Paste your SQL code below for Question 5
+select name, email, length(email) as min_email_length
+from customer
+order by length(email) asc
+limit 1;
 ```
 
 **Output:**
 
-![Output5](output.png)
+<img width="1322" height="265" alt="image" src="https://github.com/user-attachments/assets/d90ac3eb-1b2b-4f66-a871-4c360d2c699c" />
+
 
 **Question 6**
 ---
--- Paste Question 6 here
-
+Write a SQL query to find Who has the highest income among employee living in California?
 ```sql
--- Paste your SQL code below for Question 6
+select name, max(income)
+from employee
+where city = 'California';
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1317" height="251" alt="image" src="https://github.com/user-attachments/assets/9cae3f9d-3f62-44fd-80fc-d867fdb361f1" />
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+Write a SQL query to find the average length of names for people living in Chennai?
 
 ```sql
--- Paste your SQL code below for Question 7
+select avg(Length(name)) as avg_name_length
+from customer
+where city='Chennai';
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1307" height="257" alt="image" src="https://github.com/user-attachments/assets/fb096781-8beb-4dbb-ba6e-63f65c13127a" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+Write the SQL query that accomplishes the grouping of data by joining date (jdate), calculates the average work hours for each date, and excludes dates where the average work hour is not less than 10.
 
 ```sql
--- Paste your SQL code below for Question 8
+select jdate, AVG(workhour)
+from employee1
+group by jdate
+Having Avg(workhour)<10;
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1321" height="267" alt="image" src="https://github.com/user-attachments/assets/0a01c283-1fee-4e91-9470-cbf0af6f4888" />
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+Write the SQL query that achieves the grouping of data by age intervals using the expression (age/5)5, calculates the total salary sum for each group, and excludes groups where the total salary sum is not greater than 5000.
 
 ```sql
--- Paste your SQL code below for Question 9
+select (age/5)*5 as age_group, SUM(salary)
+from customer1
+group by (age/5)
+having sum(salary)>5000;
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1317" height="285" alt="image" src="https://github.com/user-attachments/assets/045b6c2c-dd06-4c18-b743-d7d613eb8341" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+Write the SQL query to find how many patients have more than 3 medical records?.
 
 ```sql
--- Paste your SQL code below for Question 10
+select PatientID, Count(*) as TotalRecords
+From MedicalRecords
+Group by PatientID
+having count(*)>3;
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="1315" height="271" alt="image" src="https://github.com/user-attachments/assets/345740bd-286a-470a-9056-856931d82933" />
+
 
 
 ## RESULT
