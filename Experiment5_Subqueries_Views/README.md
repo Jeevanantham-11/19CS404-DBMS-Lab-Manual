@@ -38,123 +38,198 @@ DROP VIEW view_name;
 
 **Question 1**
 --
--- Paste Question 1 here
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose salary is LESS than $2500.
 
 ```sql
--- Paste your SQL code below for Question 1
+select ID, Name, AGE, ADDRESS, SALARY
+from customers
+where salary < 2500;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="1352" height="736" alt="image" src="https://github.com/user-attachments/assets/fadfe840-6ba2-4a91-9e9d-9ee691893d9e" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+From the following tables write a SQL query to count the number of customers with grades above the average in New York City. Return grade and count.
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT grade, COUNT(*)
+FROM customer
+GROUP BY grade
+HAVING grade > (
+    SELECT AVG(grade)
+    FROM customer
+    WHERE city = 'New York'
+);
+
 ```
 
 **Output:**
+<img width="1333" height="656" alt="image" src="https://github.com/user-attachments/assets/5d8bebd6-e6b4-4e7a-b966-07fa316e1d66" />
 
-![Output2](output.png)
 
 **Question 3**
 ---
--- Paste Question 3 here
+From the following tables write a SQL query to find the order values greater than the average order value of 10th October 2012. Return ord_no, purch_amt, ord_date, customer_id, salesman_id.
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT 
+    ord_no, 
+    purch_amt, 
+    ord_date, 
+    customer_id, 
+    salesman_id
+FROM 
+    ORDERS
+WHERE 
+    purch_amt > (
+        SELECT AVG(purch_amt) 
+        FROM ORDERS 
+        WHERE ord_date = '2012-10-10'
+    );
+
 ```
 
 **Output:**
+<img width="1346" height="736" alt="image" src="https://github.com/user-attachments/assets/c3e12d26-2c3f-487d-91e1-d392fa7927c7" />
 
-![Output3](output.png)
 
 **Question 4**
 ---
--- Paste Question 4 here
+From the following tables write a SQL query to find salespeople who had more than one customer. Return salesman_id and name.
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT 
+    s.salesman_id, 
+    s.name
+FROM 
+    salesman s
+JOIN 
+    customer c ON s.salesman_id = c.salesman_id
+GROUP BY 
+    s.salesman_id, 
+    s.name
+HAVING 
+    COUNT(c.customer_id) > 1;
 ```
 
 **Output:**
 
-![Output4](output.png)
+<img width="1350" height="747" alt="image" src="https://github.com/user-attachments/assets/04a0a204-2a4d-4cb6-b1db-1937699d0536" />
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+Write a SQL query to Retrieve the medications with dosages equal to the lowest dosage
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT medication_id, medication_name, dosage
+FROM Medications
+WHERE dosage = (SELECT MIN(dosage) FROM Medications);
 ```
 
 **Output:**
+<img width="1346" height="691" alt="image" src="https://github.com/user-attachments/assets/a9d001bb-b3b2-4c1f-a510-6e29bed9aaff" />
 
-![Output5](output.png)
 
 **Question 6**
 ---
--- Paste Question 6 here
+Write a SQL query to Retrieve the names and cities of customers who have the same city as customers with IDs 3 and 7
 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT name, city
+FROM customer
+WHERE city IN (
+    SELECT city
+    FROM customer
+    WHERE id IN (3, 7)
+);
 ```
 
 **Output:**
 
-![Output6](output.png)
+<img width="1345" height="733" alt="image" src="https://github.com/user-attachments/assets/bc01e3ff-2132-4947-9154-86088c4b24e8" />
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+Write a SQL query to List departments with names longer than the average length
+
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT 
+    department_id, 
+    department_name
+FROM 
+    Departments
+WHERE 
+    LENGTH(department_name) > (
+        SELECT AVG(LENGTH(department_name)) 
+        FROM Departments
+    );
 ```
 
 **Output:**
 
-![Output7](output.png)
+<img width="1343" height="692" alt="image" src="https://github.com/user-attachments/assets/9fc83e4b-2b6d-46a6-a734-6e25ec7d34bc" />
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose AGE is LESS than $30
 
 ```sql
--- Paste your SQL code below for Question 8
+SELECT * 
+FROM CUSTOMERS 
+WHERE AGE < 30;
+
 ```
 
 **Output:**
 
-![Output8](output.png)
+<img width="1346" height="822" alt="image" src="https://github.com/user-attachments/assets/d4588ddc-288f-4b34-a89a-7467ba50e901" />
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+Write a SQL query to Retrieve the names of customers who have a phone number that is not shared with any other customer.
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT name
+FROM customer
+WHERE phone IN (
+    SELECT phone
+    FROM customer
+    WHERE phone IS NOT NULL
+    GROUP BY phone
+    HAVING COUNT(*) = 1
+);
+
 ```
 
 **Output:**
 
-![Output9](output.png)
+<img width="1343" height="732" alt="image" src="https://github.com/user-attachments/assets/994f009a-38c4-4dde-a2ca-851197ccaec3" />
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+Write a SQL query to retrieve all columns from the CUSTOMERS table for customers whose Address as Delhi
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT *
+FROM CUSTOMERS
+WHERE ADDRESS = 'Delhi';
+
 ```
 
 **Output:**
 
-![Output10](output.png)
+<img width="1338" height="652" alt="image" src="https://github.com/user-attachments/assets/eb4e8d79-2f0e-4b80-9a5a-31b285e12dc9" />
+
 
 
 ## RESULT
